@@ -1,0 +1,28 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local environments and IDE files
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Runtime logs and state
+*.log
+ag_realtime_state.json
+macro_news_state.json
+slv_inventory_cache.json
+silver_news_report.json
+silver_news_report_live.json
+silver_news_report.md
+silver_news_report_live.md
+
+# Local data exports
+AG0_last10_trading_days_last10y.xlsx
+月结单/
+intrady/
+
+# Local-only test or credential-bearing files
+test1_ths_api.py
+

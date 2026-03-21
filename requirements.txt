@@ -1,0 +1,12 @@
+# Core runtime dependencies
+akshare
+numpy
+pandas
+requests
+cloudscraper
+PyMySQL
+
+# Optional analysis dependencies used by research scripts
+matplotlib
+scikit-learn
+
