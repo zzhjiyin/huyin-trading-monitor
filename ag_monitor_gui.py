@@ -169,8 +169,8 @@ class AGMonitorGUI:
             (u("\u6700\u65b0 K \u7ebf"), "last_bar_time"),
             (u("\u72b6\u6001\u66f4\u65b0\u65f6\u95f4"), "last_update"),
             (u("\u5165\u573a\u4ef7"), "entry_price"),
-            (u("\u6301\u4ed3\u6700\u9ad8\u4ef7"), "highest_since_entry"),
-            (u("\u52a0\u4ed3\u7ea7\u6570"), "added_level"),
+            (u("\u6301\u4ed3\u6781\u503c"), "position_extreme"),
+            (u("\u51b7\u5374 bars"), "cooldown_remaining"),
             (u("\u5b8f\u89c2\u5237\u65b0\u65f6\u95f4"), "macro_last_refresh"),
             (u("\u5b8f\u89c2\u9519\u8bef"), "macro_error"),
         ]
@@ -360,8 +360,12 @@ class AGMonitorGUI:
             "last_bar_time": state.get("last_bar_time") or "-",
             "last_update": state.get("last_update") or "-",
             "entry_price": state.get("entry_price") if state.get("entry_price") is not None else "-",
-            "highest_since_entry": state.get("highest_since_entry") if state.get("highest_since_entry") is not None else "-",
-            "added_level": state.get("added_level", 0),
+            "position_extreme": state.get("highest_since_entry")
+            if state.get("position", state.get("pos", 0)) > 0
+            else state.get("lowest_since_entry")
+            if state.get("position", state.get("pos", 0)) < 0
+            else "-",
+            "cooldown_remaining": state.get("cooldown_remaining", 0),
             "macro_last_refresh": macro.get("last_refresh") or "-",
             "macro_error": macro.get("error") or u("\\u65e0"),
         }
