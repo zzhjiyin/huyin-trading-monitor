@@ -22,6 +22,7 @@ import pandas as pd
 BASE_DIR = os.path.dirname(__file__)
 STATE_PATH = os.path.join(BASE_DIR, "ag_realtime_state.json")
 LOG_PATH = os.path.join(BASE_DIR, "ag_realtime_signaler.log")
+LOG_DIR = os.path.join(BASE_DIR, "logs")
 
 CONTRACT_SYMBOL = "ag2606"
 CONTRACT_CANDIDATES = ["ag2606", "AG2606"]
@@ -94,12 +95,16 @@ TEXT_FLAT = u("\\u7a7a\\u4ed3")
 
 
 def log(message: str) -> None:
-    timestamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    now = dt.datetime.now()
+    timestamp = now.strftime("%Y-%m-%d %H:%M:%S")
     line = f"[{timestamp}] {message}"
     print(line)
     try:
-        with open(LOG_PATH, "a", encoding="utf-8") as f:
-            f.write(line + "\n")
+        os.makedirs(LOG_DIR, exist_ok=True)
+        daily_log_path = os.path.join(LOG_DIR, f"ag_realtime_signaler_{now.strftime('%Y-%m-%d')}.log")
+        for path in (LOG_PATH, daily_log_path):
+            with open(path, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
     except Exception:
         pass
 

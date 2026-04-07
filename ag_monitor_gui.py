@@ -16,6 +16,7 @@ BASE_DIR = os.path.dirname(__file__)
 STATE_PATH = os.path.join(BASE_DIR, "ag_realtime_state.json")
 MACRO_STATE_PATH = os.path.join(BASE_DIR, "macro_news_state.json")
 LOG_PATH = os.path.join(BASE_DIR, "ag_realtime_signaler.log")
+LOG_DIR = os.path.join(BASE_DIR, "logs")
 
 BG = "#f5f5f7"
 CARD_BG = "#ffffff"
@@ -62,6 +63,14 @@ def tail_log(path: str, max_lines: int = 120) -> list[str]:
         return [line.rstrip("\n") for line in lines[-max_lines:]]
     except Exception:
         return []
+
+
+def current_log_path() -> str:
+    today = dt.date.today().strftime("%Y-%m-%d")
+    daily_path = os.path.join(LOG_DIR, f"ag_realtime_signaler_{today}.log")
+    if os.path.exists(daily_path):
+        return daily_path
+    return LOG_PATH
 
 def latest_session_lines(lines: list[str], marker: str) -> list[str]:
     if not lines:
@@ -397,7 +406,7 @@ class AGMonitorGUI:
         macro_lines.extend([f"- {item}" for item in bearish] or [f"- {label_none}"])
         self._set_text(self.macro_text, "\n".join(macro_lines))
 
-        logs = latest_session_lines(tail_log(LOG_PATH, max_lines=240), contract)
+        logs = latest_session_lines(tail_log(current_log_path(), max_lines=240), contract)
         self._set_text(
             self.log_text,
             "\n".join(logs) if logs else label_no_logs,
